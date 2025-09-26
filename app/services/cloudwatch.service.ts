@@ -71,7 +71,7 @@ export class CloudWatchService {
                 await this.cloudWatchLogsClient.send(new CreateLogGroupCommand({
                     logGroupName: this.logGroupName
                 }));
-                console.log('✅ Created CloudWatch log group:', this.logGroupName);
+                console.log('Created CloudWatch log group:', this.logGroupName);
             }
 
         } catch (error) {
@@ -148,10 +148,10 @@ export class CloudWatchService {
             });
 
             await this.cloudWatchClient.send(command);
-            console.log('✅ Upload metrics sent to CloudWatch');
+            console.log('Upload metrics sent to CloudWatch');
 
         } catch (error) {
-            console.error('❌ Error sending upload metrics to CloudWatch:', error);
+            console.error('Error sending upload metrics to CloudWatch:', error);
         }
     }
 
@@ -205,11 +205,11 @@ export class CloudWatchService {
                 });
 
                 await this.cloudWatchClient.send(command);
-                console.log('✅ System metrics sent to CloudWatch');
+                console.log('System metrics sent to CloudWatch');
             }
 
         } catch (error) {
-            console.error('❌ Error sending system metrics to CloudWatch:', error);
+            console.error('Error sending system metrics to CloudWatch:', error);
         }
     }
 
@@ -323,7 +323,7 @@ export class CloudWatchService {
             await this.cloudWatchClient.send(command);
 
         } catch (error) {
-            console.error('❌ Error sending API metrics to CloudWatch:', error);
+            console.error('Error sending API metrics to CloudWatch:', error);
         }
     }
 }

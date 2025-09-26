@@ -12,6 +12,34 @@ This project demonstrates enterprise-grade cloud architecture principles:
 4. **Role-Based Access**: Fine-grained permissions for different user types
 5. **Cloud-Native**: Leverages AWS managed services for reliability and cost optimization
 
+## Project Structure
+
+```
+app/
+├── config/
+│   └── aws.config.ts              # AWS service configurations and validation
+├── controllers/
+│   ├── auth.controller.ts         # Authentication endpoint handlers
+│   └── file.controller.ts         # File management endpoint handlers
+├── middlewares/
+│   ├── auth.middleware.ts         # JWT validation and role checking
+│   └── cloudwatch.middleware.ts   # Performance tracking and metrics
+├── routes/
+│   ├── auth.route.ts             # Authentication route definitions
+│   └── file.routes.ts            # File management route definitions
+├── services/
+│   ├── auth.service.ts           # AWS Cognito integration
+│   ├── cloudwatch.service.ts     # CloudWatch metrics and logging
+│   └── file.service.ts           # S3 operations and file management
+├── utils/
+│   └── logger.ts                 # Structured logging utilities
+├── server.ts                     # Express application entry point
+├── create-test-user.ts           # User creation and management script
+├── package.json                  # Dependencies and scripts
+├── tsconfig.json                 # TypeScript configuration
+└── .env                          # Environment variables
+```
+
 ## Project Objectives
 
 The application integrates multiple AWS services to create a production-ready file upload system:
@@ -373,33 +401,6 @@ Authorization: Bearer <jwt_token>
 - **Error rate tracking** with detailed error categorization
 - **Real-time metrics** available in CloudWatch console
 
-## Project Structure
-
-```
-app/
-├── config/
-│   └── aws.config.ts              # AWS service configurations and validation
-├── controllers/
-│   ├── auth.controller.ts         # Authentication endpoint handlers
-│   └── file.controller.ts         # File management endpoint handlers
-├── middlewares/
-│   ├── auth.middleware.ts         # JWT validation and role checking
-│   └── cloudwatch.middleware.ts   # Performance tracking and metrics
-├── routes/
-│   ├── auth.route.ts             # Authentication route definitions
-│   └── file.routes.ts            # File management route definitions
-├── services/
-│   ├── auth.service.ts           # AWS Cognito integration
-│   ├── cloudwatch.service.ts     # CloudWatch metrics and logging
-│   └── file.service.ts           # S3 operations and file management
-├── utils/
-│   └── logger.ts                 # Structured logging utilities
-├── server.ts                     # Express application entry point
-├── create-test-user.ts           # User creation and management script
-├── package.json                  # Dependencies and scripts
-├── tsconfig.json                 # TypeScript configuration
-└── .env                          # Environment variables
-```
 
 ## Configuration
 
